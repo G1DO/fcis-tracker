@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-page="admin">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FCIS Tracker – Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page">
+  <header class="app-header">
+    <div class="container header-grid">
+      <div>
+        <h1 class="brand">FCIS Tracker <span class="muted">· Admin</span></h1>
+        <p class="sub">Manage subjects, offerings, and assessments</p>
+      </div>
+      <nav class="header-actions">
+        <a class="btn ghost" href="index.html" aria-label="Go to Student">Student</a>
+        <label class="student-id">
+          <span>API Base</span>
+          <input id="apiBaseInput" type="text" placeholder="http://localhost:3001/api" />
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container grid-2 main">
+    <!-- Subjects -->
+    <section class="panel">
+      <h2 class="section-title">Subjects</h2>
+      <form id="formSubject" class="form grid-3" autocomplete="off">
+        <label>
+          <span>Code</span>
+          <input name="code" required placeholder="CIS160" />
+        </label>
+        <label class="grow">
+          <span>Name</span>
+          <input name="name" required placeholder="Introduction to CS" />
+        </label>
+        <label>
+          <span>Credits</span>
+          <input name="credits" type="number" min="1" max="6" value="3" required />
+        </label>
+        <button class="btn" type="submit">Add Subject</button>
+      </form>
+      <div class="hint">Tip: After adding a subject, create an Offering for a Year/Semester below.</div>
+    </section>
+
+    <!-- Offerings -->
+    <section class="panel">
+      <h2 class="section-title">Offerings (Year/Semester)</h2>
+      <form id="formOffering" class="form grid-4" autocomplete="off">
+        <label class="grow">
+          <span>Subject Code</span>
+          <input list="subjectsList" name="subjectCode" required placeholder="CIS160" />
+          <datalist id="subjectsList"></datalist>
+        </label>
+        <label>
+          <span>Year</span>
+          <select name="year" required>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+          </select>
+        </label>
+        <label>
+          <span>Semester</span>
+          <select name="semester" required>
+            <option>1</option><option>2</option>
+          </select>
+        </label>
+        <label>
+          <span>Track (optional)</span>
+          <input name="trackCode" placeholder="CS / IS / SC / CE" />
+        </label>
+        <button class="btn" type="submit">Add Offering</button>
+      </form>
+
+      <div class="table-wrap">
+        <table class="table" id="offeringsTable" aria-label="List of offerings">
+          <thead>
+            <tr>
+              <th>Offering ID</th><th>Year</th><th>Sem</th><th>Subject</th><th>Credits</th><th>Track</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Assessments -->
+    <section class="panel span-2">
+      <h2 class="section-title">Assessments</h2>
+      <form id="formAssessment" class="form grid-5" autocomplete="off">
+        <label class="grow">
+          <span>Offering</span>
+          <select name="offeringId" id="offeringSelect" required></select>
+        </label>
+        <label>
+          <span>Type</span>
+          <select name="type" required>
+            <option value="assignment">Assignment</option>
+            <option value="quiz">Quiz</option>
+          </select>
+        </label>
+        <label class="grow">
+          <span>Title</span>
+          <input name="title" required placeholder="HW 1 / Quiz 1" />
+        </label>
+        <label>
+          <span>Due Date</span>
+          <input name="due_date" type="date" />
+        </label>
+        <label>
+          <span>Weight (%)</span>
+          <input name="weight" type="number" min="0" max="100" value="0" />
+        </label>
+        <button class="btn" type="submit">Add Assessment</button>
+      </form>
+
+      <div class="table-wrap">
+        <table class="table" id="assessmentsTable" aria-label="Assessments for selected offering">
+          <thead>
+            <tr>
+              <th>ID</th><th>Type</th><th>Title</th><th>Due</th><th>Weight</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container foot">
+    <small>Frontend v1 · Use Admin to seed your Year/Semester catalog.</small>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

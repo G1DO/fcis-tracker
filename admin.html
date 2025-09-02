@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-page="student">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FCIS Tracker – Student</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page">
+  <header class="app-header">
+    <div class="container header-grid">
+      <div>
+        <h1 class="brand">FCIS Tracker <span class="muted">· Student</span></h1>
+        <p class="sub">Track assignments & quizzes by Year → Semester → Subject</p>
+      </div>
+      <nav class="header-actions">
+        <a class="btn ghost" href="admin.html" aria-label="Go to Admin">Admin</a>
+        <label class="student-id">
+          <span>Student ID</span>
+          <input id="studentIdInput" type="text" placeholder="UUID or demo" />
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="panel">
+      <div class="filters">
+        <label>
+          <span>Year</span>
+          <select id="yearSelect" aria-label="Select Year">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </label>
+        <label>
+          <span>Semester</span>
+          <select id="semesterSelect" aria-label="Select Semester">
+            <option value="1">1</option>
+            <option value="2">2</option>
+          </select>
+        </label>
+        <label class="grow">
+          <span>Subject</span>
+          <select id="subjectSelect" aria-label="Select Subject (Offering)"></select>
+        </label>
+        <button id="refreshBtn" class="btn" aria-label="Refresh">Refresh</button>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" aria-selected="true" data-type="assignment">Assignments</button>
+        <button class="tab" role="tab" aria-selected="false" data-type="quiz">Quizzes</button>
+      </div>
+
+      <div class="summary" id="summaryBar" aria-live="polite"></div>
+
+      <div id="itemsList" class="list" aria-live="polite"></div>
+
+      <div id="emptyState" class="empty hidden">
+        <h3>No items</h3>
+        <p>Choose a subject and type, then click <strong>Refresh</strong>. If you still see nothing, ask your admin to add assessments.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container foot">
+    <small>Frontend v1 · Works with Flask API (/<wbr>api). 
+      You can change API base in <code>app.js</code>.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
